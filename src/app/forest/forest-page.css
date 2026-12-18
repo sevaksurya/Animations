@@ -1,0 +1,129 @@
+:host {
+  display: block;
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+  min-height: var(--forest-height, 100dvh);
+  background: #43263a;
+  --active: #ffe3ac;
+}
+
+:host(.night) {
+  background: #0b1227;
+  --active: #dcecff;
+}
+
+canvas,
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+canvas {
+  pointer-events: none;
+}
+
+.trail {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.trail span {
+  display: none;
+}
+
+.trail:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+
+.trail:focus-visible span {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: fit-content;
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: rgb(25 21 35 / 80%);
+  color: #fff8ed;
+  font:
+    500 14px system-ui,
+    sans-serif;
+}
+
+[role='group'] {
+  position: absolute;
+  top: calc(clamp(16px, 3.2vw, 32px) + env(safe-area-inset-top));
+  right: calc(clamp(16px, 3.2vw, 36px) + env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  background: rgb(25 21 35 / 60%);
+  border: 1px solid rgb(255 245 224 / 27%);
+  border-radius: 32px;
+  box-shadow: 0 3px 18px rgb(10 6 20 / 14%);
+  backdrop-filter: blur(14px);
+}
+
+[role='group'] button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff8ed;
+  cursor: pointer;
+  transition:
+    color 240ms,
+    background 240ms;
+}
+
+[role='group'] button:hover {
+  background: rgb(255 255 255 / 13%);
+}
+[role='group'] button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+[role='group'] button[aria-pressed='true'] {
+  background: var(--active);
+  color: #231d2a;
+}
+svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (pointer: coarse) {
+  [role='group'] button {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail {
+    display: none;
+  }
+
+  [role='group'] button {
+    transition: none;
+  }
+}

@@ -1,0 +1,144 @@
+<canvas #sky class="sky" aria-hidden="true"></canvas>
+<canvas #motes class="motes" aria-hidden="true"></canvas>
+
+<div class="utilities">
+  @if (soundAvailable()) {
+    <button
+      type="button"
+      aria-label="Sound"
+      [title]="audible() ? 'Mute sound' : 'Enable sound'"
+      [attr.aria-pressed]="audible()"
+      (click)="toggleSound()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" />
+        @if (audible()) {
+          <path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8" />
+        } @else {
+          <path d="m16.5 9.5 5 5m0-5-5 5" />
+        }
+      </svg>
+    </button>
+  }
+  <button type="button" aria-label="About the cryptex" title="About the cryptex" (click)="info.showModal()">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 6.5Q7 3 2 5v13q5-2 10 1.5Q17 16 22 18V5q-5-2-10 1.5Zm0 0v13" />
+    </svg>
+  </button>
+</div>
+
+<section aria-label="Interactive cryptex">
+  <header>
+    <h1>Cryptex</h1>
+    <div class="ornament" aria-hidden="true">
+      <svg viewBox="-23 -14 46 28">
+        <path d="m0 -13 2.5 10.5 10.5 2.5 -10.5 2.5 -2.5 10.5 -2.5 -10.5 -10.5 -2.5 10.5 -2.5Z" />
+        <path d="m-6 -6 6 3.5 6 -3.5 -3.5 6 3.5 6 -6 -3.5 -6 3.5 3.5 -6Z" />
+        <circle r="8" fill="none" stroke="currentColor" stroke-width=".7" />
+        <path d="m-23 0 3 -2.5 3 2.5 -3 2.5Zm40 0 3 -2.5 3 2.5 -3 2.5Z" />
+      </svg>
+    </div>
+  </header>
+
+  <div class="device">
+    <canvas #cylinder width="2000" height="680" aria-hidden="true"></canvas>
+    <div class="wheels" role="group" aria-label="Letter rings" [hidden]="phase() !== 'locked'">
+      @for (i of rings; track i) {
+        <div
+          role="spinbutton"
+          tabindex="0"
+          [attr.aria-label]="'Ring ' + (i + 1)"
+          aria-valuemin="1"
+          aria-valuemax="26"
+          [attr.aria-valuenow]="letters.indexOf(word()[i]) + 1"
+          [attr.aria-valuetext]="word()[i]"
+          [class.held]="pressed() === i"
+          (pointerdown)="grab($event, i)"
+          (pointermove)="move($event)"
+          (pointerup)="release($event)"
+          (lostpointercapture)="release($event)"
+          (wheel)="wheel($event, i)"
+          (keydown)="key($event, i)"
+        ></div>
+      }
+    </div>
+  </div>
+
+  <footer>
+    <p class="instruction" role="status">
+      @switch (phase()) {
+        @case ('open') {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0M12 15v2" />
+          </svg>
+          The scroll is revealed
+        }
+        @case ('opening') {
+          Unlocking the cryptex…
+        }
+        @case ('closing') {
+          Sealing the cryptex…
+        }
+        @case ('solving') {
+          Aligning the rings…
+        }
+        @default {
+          Drag the rings to spell <strong>{{ target }}</strong>
+        }
+      }
+    </p>
+    <div class="actions" [class.unlocked]="phase() === 'open'">
+      <button type="button" [disabled]="phase() === 'opening' || phase() === 'closing'" (click)="action(false)">
+        @if (phase() === 'open') {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2" />
+          </svg>
+          Relock
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h2c5 0 9 14 14 14h2m-3-3 3 3-3 3M3 19h2q2.4 0 5-4m4-6q2.6-4 5-4h2m-3-3 3 3-3 3" />
+          </svg>
+          Shuffle
+        }
+      </button>
+      <button type="button" class="primary" (click)="action(true)">
+        @if (phase() === 'open') {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8.5 8.5 0 1 1 1 8M4 4v5h5" /></svg>
+          Replay
+        } @else if (phase() === 'locked') {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4 20 12 6 20Z" fill="currentColor" /></svg>
+          Auto-solve
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 5 15 12 5 19Z" fill="currentColor" />
+            <path d="M19 5v14" />
+          </svg>
+          Skip
+        }
+      </button>
+    </div>
+  </footer>
+</section>
+
+<dialog #info aria-label="About the cryptex" (click)="$event.target === info && info.close()">
+  <article>
+    <button type="button" aria-label="Close" (click)="info.close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+    <h2>Inside the cryptex</h2>
+    <p>
+      In Dan Brown’s <em>The Da Vinci Code</em>, five marble rings guard a papyrus scroll wrapped around a glass
+      vial. Forcing the cylinder open would break the vial and soak the message in vinegar.
+    </p>
+    <p>
+      Line up <strong>{{ target }}</strong> between the brass pointers to slide out the scroll. Drag a ring,
+      scroll over it, or tap its upper or lower half.
+    </p>
+    <p>
+      With a ring focused, type the letters or use the arrow keys. Choose <b>Auto-solve</b> to watch the
+      mechanism open.
+    </p>
+  </article>
+</dialog>

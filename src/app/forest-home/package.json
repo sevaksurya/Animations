@@ -1,0 +1,12 @@
+{
+  "name": "@animation-pages/forest-home",
+  "version": "0.1.0",
+  "description": "An illustrated river with a pointer-following fox for Angular.",
+  "exports": {
+    ".": "./public-api.ts"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.3.0"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,14 @@
+{
+  "printWidth": 112,
+  "singleQuote": true,
+  "overrides": [
+    {
+      "files": "src/app/forest/{banks,canopy,river,sky,woods}.ts",
+      "options": { "printWidth": 148 }
+    },
+    {
+      "files": "*.html",
+      "options": { "parser": "angular" }
+    }
+  ]
+}

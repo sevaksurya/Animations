@@ -1,0 +1,20 @@
+<div
+  #landscape
+  class="landscape"
+  role="group"
+  tabindex="0"
+  aria-label="An evening river between two forested banks, with a fox on the stepping stones"
+  aria-describedby="forest-guide"
+>
+  <picture class="painting" aria-hidden="true">
+    <source media="(max-aspect-ratio: 4/5)" [srcset]="portrait" />
+    <img #painting [src]="river" alt="" fetchpriority="high" draggable="false" />
+  </picture>
+  <canvas #water class="water-and-wind" aria-hidden="true"></canvas>
+  <canvas #wildlife class="riverbank" aria-hidden="true"></canvas>
+  <p id="forest-guide" class="instructions">
+    Move your pointer, tap, or use the left and right arrow keys to guide the fox. Press Space to pause or
+    resume the scene.
+  </p>
+</div>
+<ng-content />

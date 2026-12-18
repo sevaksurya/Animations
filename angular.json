@@ -1,0 +1,96 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": { "analytics": false },
+  "newProjectRoot": "src/app",
+  "projects": {
+    "gallery": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/gallery",
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "loader": { ".webp": "dataurl" },
+            "styles": ["src/styles.css"],
+            "tsConfig": "tsconfig.app.json"
+          },
+          "configurations": {
+            "production": { "outputHashing": "all" },
+            "development": { "optimization": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "buildTarget": "gallery:build:development" }
+        },
+        "test": { "builder": "@angular/build:unit-test" }
+      }
+    },
+    "forest": {
+      "projectType": "library",
+      "root": "src/app/forest",
+      "sourceRoot": "src/app/forest",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "src/app/forest/tsconfig.lib.json",
+            "outputPath": "dist/forest",
+            "compilationMode": "partial"
+          }
+        }
+      }
+    },
+    "forest-home": {
+      "projectType": "library",
+      "root": "src/app/forest-home",
+      "sourceRoot": "src/app/forest-home",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "src/app/forest-home/tsconfig.lib.json",
+            "outputPath": "dist/forest-home",
+            "compilationMode": "partial"
+          }
+        }
+      }
+    },
+    "lotus": {
+      "projectType": "library",
+      "root": "src/app/lotus",
+      "sourceRoot": "src/app/lotus",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "src/app/lotus/tsconfig.lib.json",
+            "outputPath": "dist/lotus",
+            "compilationMode": "partial"
+          }
+        }
+      }
+    },
+    "cryptex": {
+      "projectType": "library",
+      "root": "src/app/cryptex",
+      "sourceRoot": "src/app/cryptex",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "src/app/cryptex/tsconfig.lib.json",
+            "outputPath": "dist/cryptex",
+            "compilationMode": "partial"
+          }
+        }
+      }
+    }
+  }
+}

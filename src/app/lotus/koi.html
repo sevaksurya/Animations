@@ -1,0 +1,45 @@
+@for (color of ['pearl', 'gold']; track color) {
+  <div [class]="color">
+    <svg viewBox="0 0 96 180">
+      <defs>
+        <linearGradient [attr.id]="'koi-' + color">
+          <stop stop-color="var(--edge)" />
+          <stop offset=".28" stop-color="var(--body)" />
+          <stop offset=".46" stop-color="#fffbe0" />
+          <stop offset=".7" stop-color="var(--body)" />
+          <stop offset="1" stop-color="var(--edge)" />
+        </linearGradient>
+      </defs>
+      <g class="tail" [attr.fill]="'url(#koi-' + color + ')'">
+        <path d="M32 76 Q42 109 43 128 L53 128 Q54 109 64 76Z" />
+        <g class="fluke" opacity=".85">
+          <path d="M43 123 C39 145 24 141 26 177 Q44 163 48 150 Q52 163 70 177 C72 141 57 145 53 123Z" />
+          <path d="M46 129Q44 151 30 168M50 129Q52 151 66 168" fill="none" stroke="#fff9de" />
+        </g>
+      </g>
+      @for (side of [1, -1]; track side) {
+        <g [attr.transform]="side === 1 ? '' : 'translate(96) scale(-1 1)'">
+          <g class="fin" fill="var(--body)" opacity=".8">
+            <path d="M30 39 Q4 44 5 75 Q23 75 32 60Z" />
+            <path d="M30 43Q14 53 9 70M30 50Q21 63 11 72" stroke="#fffde1" fill="none" />
+          </g>
+          <path d="M36 76Q22 88 24 105Q33 102 41 90Z" fill="var(--body)" opacity=".7" />
+        </g>
+      }
+      <path
+        d="M48 4 C27 4 22 44 28 65 Q31 81 38 95 Q48 109 58 95 Q65 81 68 65 C74 44 69 4 48 4Z"
+        [attr.fill]="'url(#koi-' + color + ')'"
+      />
+      <g fill="var(--mark)">
+        <path d="M36 17Q39 6 48 7 Q61 7 59 19 Q57 28 49 25 Q38 27 36 17Z" />
+        <path d="M26 42Q33 29 42 36 Q47 46 61 39 Q70 33 68 51 Q62 67 48 55 Q31 63 26 55Z" />
+        <path d="M39 77Q32 64 49 66 Q57 71 65 65 Q66 82 53 90 Q43 90 39 77Z" />
+      </g>
+      <path d="M47 33Q40 63 48 91Q54 58 47 33Z" fill="#fff6cc" opacity=".55" />
+      <g fill="#152a28" stroke="#ffdfa1" stroke-width="1.5">
+        <circle cx="30" cy="24" r="3.5" />
+        <circle cx="66" cy="24" r="3.5" />
+      </g>
+    </svg>
+  </div>
+}

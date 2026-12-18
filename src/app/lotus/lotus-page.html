@@ -1,0 +1,225 @@
+<div class="water" aria-hidden="true">
+  <svg width="100%" height="100%">
+    <defs>
+      <filter id="lotus-water" x="0" y="0" width="100%" height="100%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency=".011 .019"
+          numOctaves="4"
+          seed="15"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <pattern id="lotus-current" patternUnits="userSpaceOnUse" width="600" height="600">
+        <rect width="600" height="600" filter="url(#lotus-water)" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#lotus-current)" />
+  </svg>
+</div>
+<canvas #surface aria-hidden="true"></canvas>
+
+<svg class="bank near" viewBox="-210 -210 420 420" aria-hidden="true">
+  <use href="#lotus-pad" transform="translate(34 -75) rotate(53) scale(.71)" />
+  <use href="#lotus-pad" transform="translate(-99 -111) rotate(-20) scale(.85)" />
+  <use href="#lotus-pad" transform="translate(-48 63) rotate(117) scale(1.15)" />
+  <use href="#lotus-pad" transform="translate(122 114) rotate(83) scale(.59)" />
+  <use href="#lotus-petal" transform="translate(113 -86) rotate(77) scale(.24)" />
+</svg>
+<svg class="bank far" viewBox="-210 -210 420 420" aria-hidden="true">
+  <use href="#lotus-pad" transform="translate(-102 -107) rotate(155) scale(.88)" />
+  <use href="#lotus-pad" transform="translate(111 93) rotate(259) scale(.85)" />
+  <use href="#lotus-pad" transform="translate(76 -88) rotate(202) scale(1.23)" />
+  <use href="#lotus-pad" transform="translate(-65 49) rotate(253) scale(.54)" />
+  <use href="#lotus-petal" transform="translate(-135 89) rotate(-143) scale(.22)" />
+</svg>
+
+<main>
+  <h1>Lotus Lock</h1>
+  <div class="scene">
+    @if (unlocked()) {
+      <lotus-koi aria-hidden="true" />
+    }
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <svg
+      #flower
+      class="flower"
+      viewBox="-250 -250 500 500"
+      role="img"
+      [attr.aria-label]="
+        unlocked() ? 'Two koi swimming around a pink lotus in full bloom' : 'A closed lotus on three lily pads'
+      "
+    >
+      <defs>
+        <radialGradient id="lotus-green" cx="44%" cy="51%" r="54%">
+          <stop stop-color="#a0c95e" />
+          <stop offset=".14" stop-color="#72a746" />
+          <stop offset=".54" stop-color="#398452" />
+          <stop offset=".91" stop-color="#19634b" />
+          <stop offset="1" stop-color="#0b493c" />
+        </radialGradient>
+        <linearGradient id="lotus-light" x2=".48" y2="1">
+          <stop stop-color="#faffb8" stop-opacity=".48" />
+          <stop offset=".55" stop-color="#227645" stop-opacity=".1" />
+          <stop offset="1" stop-color="#002b25" stop-opacity=".48" />
+        </linearGradient>
+        <radialGradient id="lotus-dew" cx=".31" cy=".2" r=".8">
+          <stop stop-color="#caffda" stop-opacity=".47" />
+          <stop offset=".52" stop-color="#002d1e" stop-opacity=".5" />
+          <stop offset=".88" stop-color="#baffab" stop-opacity=".72" />
+          <stop offset="1" stop-color="#edfff6" />
+        </radialGradient>
+        <filter id="lotus-shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#001c15" flood-opacity=".75" />
+        </filter>
+        <g id="lotus-drop">
+          <circle r="9" fill="#00180b" opacity=".35" cy="2" />
+          <circle r="8.5" fill="url(#lotus-dew)" />
+          <circle cx="-3.1" cy="-3.7" r="1.8" fill="white" />
+        </g>
+        <g id="lotus-vein" stroke="#d3ffad" fill="none">
+          <path d="M0 0Q-4 -62 0 -122" stroke-width="1.6" opacity=".42" />
+          <path d="M-2 -40Q-13 -63 -13 -108M-1 -55Q10 -72 12 -113M-1 -90Q-7 -104 -7 -119" opacity=".2" />
+        </g>
+        <path
+          id="lotus-leaf"
+          d="M0 0 Q-7 -56 -28 -129 C-96 -120 -146 -54 -135 19
+          C-128 93 -63 143 11 136 C89 129 141 66 135 -5 C130 -77 82 -123 21 -131 Q23 -69 0 0Z"
+        />
+        <g id="lotus-pad" filter="url(#lotus-shadow)">
+          <use href="#lotus-leaf" fill="url(#lotus-green)" stroke="#83bb86" stroke-width="1.7" />
+          @for (angle of stamen; track angle) {
+            @if (angle > 15 && angle < 345) {
+              <use href="#lotus-vein" [attr.transform]="'rotate(' + angle + ')'" />
+            }
+          }
+          <use href="#lotus-leaf" fill="url(#lotus-light)" />
+          <use href="#lotus-drop" transform="translate(-60 62) scale(.87)" />
+          <use href="#lotus-drop" transform="translate(-79 60) scale(.32)" />
+          <use href="#lotus-drop" transform="translate(82 -46) scale(.42)" />
+        </g>
+
+        <linearGradient id="lotus-pink" x1="0" x2="0" y1="1" y2="0">
+          <stop stop-color="#ffbf6d" />
+          <stop offset=".22" stop-color="#fff7da" />
+          <stop offset=".49" stop-color="#ffc5d5" />
+          <stop offset=".77" stop-color="#fa739d" />
+          <stop offset="1" stop-color="#dc286c" />
+        </linearGradient>
+        <linearGradient id="lotus-fold">
+          <stop stop-color="#aa125d" stop-opacity=".63" />
+          <stop offset=".38" stop-color="#e52d7a" stop-opacity=".08" />
+          <stop offset=".54" stop-color="#fffdf7" stop-opacity=".39" />
+          <stop offset=".82" stop-color="#fffde8" stop-opacity=".11" />
+          <stop offset="1" stop-color="#cb1f64" stop-opacity=".37" />
+        </linearGradient>
+        <filter id="lotus-shade" x="-40%" y="-25%" width="180%" height="160%">
+          <feDropShadow dx="-2" dy="6" stdDeviation="5" flood-color="#7c0837" flood-opacity=".48" />
+        </filter>
+        <path id="lotus-blade" d="M0 0 C-80 -70 -56 -134 0 -180 C56 -134 80 -70 0 0 Z" />
+        <g id="lotus-petal" filter="url(#lotus-shade)">
+          <use href="#lotus-blade" fill="url(#lotus-pink)" />
+          <use href="#lotus-blade" fill="url(#lotus-fold)" stroke="#ffdcdb" stroke-width="1.5" />
+          <path d="M0 -17Q-6 -91 0 -177Q9 -101 0 -17" fill="#fff6ea" opacity=".26" />
+          <g fill="none" stroke="#fff3f0" stroke-linecap="round" opacity=".42">
+            <path
+              d="M0 -18Q-25 -101 -3 -165M2 -24Q32 -101 2 -168M-1 -16Q-48 -102 -6 -161M6 -21Q53 -108 5 -160"
+            />
+            <path d="M-8 -27Q-67 -92 -14 -155M10 -34Q71 -93 11 -159" stroke-width="1.4" />
+          </g>
+        </g>
+        <radialGradient id="lotus-gold" cx=".37" cy=".29" r=".71">
+          <stop stop-color="#ffffbf" />
+          <stop offset=".66" stop-color="#ffcf43" />
+          <stop offset="1" stop-color="#da7611" />
+        </radialGradient>
+      </defs>
+
+      @for (pad of pads; track pad; let index = $index) {
+        <use
+          class="pad"
+          [class.active]="unlocked() || count() > index"
+          [attr.transform]="pad"
+          href="#lotus-pad"
+        />
+      }
+      <g class="bloom">
+        @for (layer of ['outer', 'middle', 'inner']; track layer) {
+          <g [attr.class]="layer">
+            @for (angle of angles; track angle) {
+              <g [attr.transform]="'rotate(' + (angle + (layer === 'middle' ? 22.5 : 0)) + ')'">
+                <use class="petal" href="#lotus-petal" />
+              </g>
+            }
+          </g>
+        }
+        <g class="core">
+          @for (angle of stamen; track angle; let odd = $odd) {
+            <g [attr.transform]="'rotate(' + angle + ') scale(' + (odd ? 1 : 0.83) + ')'">
+              <path d="M0 -20 Q-8 -38 0 -48" stroke="#f9ad21" stroke-width="2.6" fill="none" />
+              <ellipse cy="-48" rx="3" ry="5" fill="url(#lotus-gold)" />
+            </g>
+          }
+          <circle r="29" fill="url(#lotus-gold)" />
+          <circle r="3.8" fill="#b07113" />
+          @for (angle of angles; track angle) {
+            <circle [attr.transform]="'rotate(' + angle + ')'" cy="-15" r="3.4" fill="#b07113" />
+          }
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <form (submit)="submit($event, action)" autocomplete="off">
+    <div class="entry" [hidden]="unlocked()">
+      <p id="hint" role="status">
+        @if (error()) {
+          Incorrect PIN. Try <strong>{{ pin }}</strong>
+        } @else {
+          Enter PIN <strong>{{ pin }}</strong> to unlock
+        }
+      </p>
+      <div class="digits" [class.shake]="error()">
+        @for (value of digits(); track $index; let i = $index) {
+          <input
+            #digit
+            type="password"
+            inputmode="numeric"
+            [value]="value"
+            autocomplete="off"
+            [attr.aria-label]="'PIN digit ' + (i + 1)"
+            aria-describedby="hint"
+            (input)="enter(i, digit)"
+            (focus)="digit.select()"
+            (click)="digit.select()"
+            (keydown.backspace)="backspace($event, i)"
+            (keydown.enter)="submit($event, action)"
+          />
+        }
+      </div>
+    </div>
+    <div class="success" role="status" [hidden]="!unlocked()">
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="11" rx="2" />
+          <path d="M12 15v2M8 10V7a4 4 0 0 1 8 0" />
+        </svg>
+        Journal unlocked
+      </span>
+      <p>Two koi part ways.<br />Their ripples meet.</p>
+    </div>
+    <button #action type="submit" [disabled]="!unlocked() && count() < pin.length">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M12 15v2" />
+        @if (unlocked()) {
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        } @else {
+          <path d="M8 10V7a4 4 0 0 1 8 0" />
+        }
+      </svg>
+      {{ unlocked() ? 'Relock' : 'Unlock' }}
+    </button>
+  </form>
+</main>

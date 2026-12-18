@@ -1,0 +1,43 @@
+<canvas #landscape aria-hidden="true"></canvas>
+@if (!paused()) {
+  <button
+    type="button"
+    class="trail"
+    aria-label="Call the fox across the river. Use the left or right arrow to move one step."
+    (click)="callFox($event)"
+    (keydown.arrowleft)="step($event, 'left')"
+    (keydown.arrowright)="step($event, 'right')"
+  >
+    <span>← → Move the fox · Enter to cross</span>
+  </button>
+}
+<ng-content />
+@if (controls()) {
+  <div role="group" aria-label="Forest lighting">
+    <button
+      type="button"
+      aria-label="Evening"
+      title="Evening"
+      [attr.aria-pressed]="mode() === 'evening'"
+      (click)="mode.set('evening')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2" />
+        <path
+          d="M12 1.7v2.1m0 16.4v2.1M1.7 12h2.1m16.4 0h2.1M4.7 4.7l1.5 1.5m11.6 11.6 1.5 1.5m-14.6 0 1.5-1.5M17.8 6.2l1.5-1.5"
+        />
+      </svg>
+    </button>
+    <button
+      type="button"
+      aria-label="Night"
+      title="Night"
+      [attr.aria-pressed]="mode() === 'night'"
+      (click)="mode.set('night')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20.9 13.7A9.1 9.1 0 0 1 10.3 3.1a9 9 0 1 0 10.6 10.6Z" />
+      </svg>
+    </button>
+  </div>
+}

@@ -1,0 +1,43 @@
+{
+  "name": "animation-pages",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "start": "ng serve gallery",
+    "build": "ng build gallery",
+    "build:preview": "npm run build && node tools/standalone.mjs",
+    "build:forest": "ng build forest",
+    "pack:forest": "npm run build:forest && npm pack ./dist/forest --pack-destination dist",
+    "build:forest-home": "ng build forest-home",
+    "pack:forest-home": "npm run build:forest-home && npm pack ./dist/forest-home --pack-destination dist",
+    "build:lotus": "ng build lotus",
+    "pack:lotus": "npm run build:lotus && npm pack ./dist/lotus --pack-destination dist",
+    "build:cryptex": "ng build cryptex",
+    "pack:cryptex": "npm run build:cryptex && npm pack ./dist/cryptex --pack-destination dist",
+    "format": "prettier --write src tools",
+    "test": "ng test gallery --watch=false",
+    "smoke": "node tools/smoke.mjs",
+    "smoke:cryptex": "node tools/smoke-cryptex.mjs",
+    "smoke:gallery": "node tools/smoke-gallery.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "~22.3.4",
+    "@angular/compiler": "~22.3.4",
+    "@angular/core": "~22.3.4",
+    "@angular/platform-browser": "~22.3.4",
+    "@angular/router": "~22.3.4",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.3.2",
+    "@angular/cli": "~22.3.2",
+    "@angular/compiler-cli": "~22.3.4",
+    "esbuild": "^0.28.2",
+    "jsdom": "^28.0.0",
+    "playwright-core": "^1.57.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.2",
+    "vitest": "^4.0.8"
+  }
+}

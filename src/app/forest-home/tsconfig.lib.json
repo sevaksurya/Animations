@@ -1,0 +1,5 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": { "outDir": "../../../dist/out-tsc/forest-home", "declaration": true },
+  "files": ["public-api.ts"]
+}
