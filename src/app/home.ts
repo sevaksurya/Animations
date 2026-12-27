@@ -5,6 +5,7 @@ import forest from './previews/forest.webp';
 import lotus from './previews/lotus.webp';
 import cryptex from './previews/cryptex.webp';
 import home from './previews/forest-home.webp';
+import rally from './previews/rally.webp';
 
 @Component({
   imports: [RouterLink],
@@ -20,6 +21,7 @@ export class Home {
     lotus,
     cryptex,
     'forest-home': home,
+    rally,
   };
   protected readonly orbits = Array.from({ length: 15 }, (_, i) => i);
 

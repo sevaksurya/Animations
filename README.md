@@ -1,10 +1,10 @@
 # Animation pages
 
-This Angular workspace is a gallery of four independently buildable animation pages. Choose a preview or **Surprise me**, then use **Gallery** to return. Each page loads its own animation on demand.
+This Angular workspace is a gallery of five independently buildable animation pages. Choose a preview or **Surprise me**, then use **Gallery** to return. Each page loads its own animation on demand.
 
 ## Preview
 
-Run `npm run build:preview` and open `dist/gallery.html` directly. The gallery and all four scenes work offline. For development, use an Angular 22 compatible Node version such as Node 24.15+ or 26 and open the [gallery](http://localhost:4200/) after starting the server.
+Run `npm run build:preview` and open `dist/gallery.html` directly. The gallery and all five scenes work offline. For development, use an Angular 22 compatible Node version such as Node 24.15+ or 26 and open the [gallery](http://localhost:4200/) after starting the server.
 
 ```sh
 npm ci
@@ -27,12 +27,16 @@ Choose **Auto-solve** to watch the five marble rings turn and the cylinder slide
 
 This painted scene comes from the `forest-home` project. Move the pointer or tap to guide the fox between stones. Focus the scene to use the left and right arrows or press Space to pause and resume. The landscape and portrait paintings are included in the component.
 
+### [Loading Rally](http://localhost:4200/#/rally)
+
+Move the mouse without clicking or drag on a touchscreen to guide the slim paddle. The ball bounces off all four screen edges. Faster swings give it more speed. Focus the play area to use the arrow keys and Space to pause or resume. The game starts paused with reduced motion. The gallery loops the loading animation so you can keep playing.
+
 ## Commands
 
 | Command | Output |
 | --- | --- |
 | `npm run build` | Production app in `dist/gallery/browser` |
-| `npm run build:preview` | Production app plus self-contained `gallery.html`, `forest.html`, `lotus.html`, `cryptex.html` and `forest-home.html` in `dist/` |
+| `npm run build:preview` | Production app plus self-contained `gallery.html`, `forest.html`, `lotus.html`, `cryptex.html`, `forest-home.html` and `rally.html` in `dist/` |
 | `npm run build:lotus` | Angular library in `dist/lotus` |
 | `npm run pack:lotus` | Installable `dist/animation-pages-lotus-0.1.0.tgz` |
 | `npm run build:cryptex` | Angular library in `dist/cryptex` |
@@ -41,8 +45,10 @@ This painted scene comes from the `forest-home` project. Move the pointer or tap
 | `npm run pack:forest` | Installable `dist/animation-pages-forest-0.1.0.tgz` |
 | `npm run build:forest-home` | Angular library in `dist/forest-home` |
 | `npm run pack:forest-home` | Installable `dist/animation-pages-forest-home-0.1.0.tgz` |
-| `npm test` | Ring mechanism and fox movement tests |
-| `npm run smoke:gallery` | Chrome checks on the offline gallery, including pad positions, the unlocked journal, Forest Home controls, navigation and reduced motion |
+| `npm run build:rally` | Angular library in `dist/rally` |
+| `npm run pack:rally` | Installable `dist/animation-pages-rally-0.1.0.tgz` |
+| `npm test` | Ring mechanism, fox movement and rally physics tests |
+| `npm run smoke:gallery` | Chrome checks on the offline gallery, including pad positions, the unlocked journal, Forest Home and Loading Rally controls, navigation and reduced motion |
 | `npm run smoke:cryptex` | Chrome checks on the offline Cryptex preview |
 | `npm run smoke -- http://localhost:4200 artifacts/screens` | Forest River Chrome checks with screenshots, while the dev server runs |
 
@@ -50,7 +56,7 @@ The smoke checks use installed Chrome. Set `CHROME_BIN` to use another Chromium 
 
 ## Use in another app
 
-See the [Lotus Lock](src/app/lotus/README.md), [Cryptex](src/app/cryptex/README.md), [Forest River](src/app/forest/README.md) and [Forest Home](src/app/forest-home/README.md) guides for embedding each component. Only the Forest River demo wrapper in `src/app/forest-demo.ts` reads or writes a lighting preference.
+See the [Lotus Lock](src/app/lotus/README.md), [Cryptex](src/app/cryptex/README.md), [Forest River](src/app/forest/README.md), [Forest Home](src/app/forest-home/README.md) and [Loading Rally](src/app/rally/README.md) guides for embedding each component. Only the Forest River demo wrapper in `src/app/forest-demo.ts` reads or writes a lighting preference.
 
 ## Add a page
 

@@ -220,15 +220,42 @@ a:is(:hover, :focus-visible) img {
     padding-inline: var(--edge);
   }
 }
-@media (min-width: 1120px) {
+@media (760px < width < 1120px) {
   nav {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 2vw;
+  }
+  a {
+    flex: 0 0 calc((100% - 4vw) / 3);
+  }
+  .preview {
+    aspect-ratio: 1.2;
+  }
+  h2 {
+    font-size: clamp(23px, 3vw, 28px);
+  }
+}
+@media (min-width: 1120px) {
+  main {
+    padding-inline: var(--edge);
+  }
+  nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: clamp(16px, 1.6vw, 30px);
   }
   h1 {
     margin-block: clamp(36px, 11dvh, 160px) clamp(32px, 8dvh, 110px);
   }
   .preview {
-    aspect-ratio: 1.08;
+    aspect-ratio: 1;
+  }
+  .caption {
+    column-gap: 6px;
+  }
+  h2 {
+    font-size: clamp(22px, 2vw, 35px);
   }
 }
 @media (max-width: 760px) {

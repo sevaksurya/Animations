@@ -14,6 +14,8 @@
     "pack:lotus": "npm run build:lotus && npm pack ./dist/lotus --pack-destination dist",
     "build:cryptex": "ng build cryptex",
     "pack:cryptex": "npm run build:cryptex && npm pack ./dist/cryptex --pack-destination dist",
+    "build:rally": "ng build rally",
+    "pack:rally": "npm run build:rally && npm pack ./dist/rally --pack-destination dist",
     "format": "prettier --write src tools",
     "test": "ng test gallery --watch=false",
     "smoke": "node tools/smoke.mjs",

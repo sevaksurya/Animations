@@ -23,4 +23,10 @@ export const scenes = [
     description: 'Lead the fox over the stones with your pointer or a tap.',
     loadComponent: () => import('./forest-home/public-api').then((m) => m.ForestHomePage),
   },
+  {
+    path: 'rally',
+    title: 'Loading Rally',
+    description: 'Move the paddle to hit the ball.',
+    loadComponent: () => import('./rally/public-api').then((m) => m.RallyPage),
+  },
 ];

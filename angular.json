@@ -77,6 +77,21 @@
         }
       }
     },
+    "rally": {
+      "projectType": "library",
+      "root": "src/app/rally",
+      "sourceRoot": "src/app/rally",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "src/app/rally/tsconfig.lib.json",
+            "outputPath": "dist/rally",
+            "compilationMode": "partial"
+          }
+        }
+      }
+    },
     "cryptex": {
       "projectType": "library",
       "root": "src/app/cryptex",

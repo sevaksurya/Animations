@@ -1,0 +1,12 @@
+{
+  "name": "@animation-pages/rally",
+  "version": "0.1.0",
+  "description": "A minimal retro loading screen with a playable paddle and ball for Angular.",
+  "exports": {
+    ".": "./public-api.ts"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.3.0"
+  },
+  "sideEffects": false
+}

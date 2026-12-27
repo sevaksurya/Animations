@@ -34,9 +34,9 @@ async function check(name, viewport, options = {}) {
   await page.goto(url);
   await link('Lotus Lock').waitFor();
   assert.equal(await page.title(), 'Motion Gallery');
-  assert.equal(await page.locator('nav a').count(), 4);
+  assert.equal(await page.locator('nav a').count(), 5);
   await page.waitForFunction(
-    () => document.images.length === 4 && [...document.images].every((img) => img.naturalWidth > 0),
+    () => document.images.length === 5 && [...document.images].every((img) => img.naturalWidth > 0),
   );
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
   await capture('gallery');
@@ -45,11 +45,46 @@ async function check(name, viewport, options = {}) {
     ['Forest River', 'forest-page'],
     ['Cryptex', 'cryptex-page'],
     ['Forest Home', 'forest-home-page'],
+    ['Loading Rally', 'rally-page'],
   ]) {
     await link(label).click();
     const scene = page.locator(selector);
     await scene.waitFor();
     assert.equal(await page.title(), label);
+    if (label === 'Loading Rally') {
+      await fit();
+      const table = scene.locator('.table');
+      const ball = scene.locator('.ball');
+      const bat = scene.locator('.bat');
+      const position = () => ball.evaluate((el) => el.style.transform);
+      if (!reduced) await table.press('Space');
+      await button('Resume game').waitFor();
+      const paused = await position();
+      await page.waitForTimeout(120);
+      assert.equal(await position(), paused, 'The ball should stay still while paused');
+      await button('Resume game').click();
+      await button('Pause game').waitFor();
+      const x = Math.round(viewport.width * 0.23);
+      const y = Math.round(viewport.height * 0.75);
+      if (options.hasTouch) await page.touchscreen.tap(x, y);
+      else await page.mouse.move(x, y);
+      await page.waitForFunction(
+        ([x, y]) => {
+          const box = document.querySelector('rally-page .bat').getBoundingClientRect();
+          return Math.abs(box.x + box.width / 2 - x) < 1 && Math.abs(box.y + box.height / 2 - y) < 1;
+        },
+        [x, y],
+      );
+      await page.waitForTimeout(120);
+      assert.notEqual(await position(), paused, 'The ball should move after resuming');
+      await capture('rally');
+      await table.focus();
+      await page.keyboard.down('ArrowRight');
+      await page.waitForTimeout(150);
+      await page.keyboard.up('ArrowRight');
+      const box = await bat.boundingBox();
+      assert.ok(box.x + box.width / 2 > x, 'The arrow keys should move the bat');
+    }
     if (label === 'Forest Home') {
       await fit();
       await page.waitForFunction(() => document.querySelector('.painting img')?.naturalWidth);
@@ -170,7 +205,7 @@ async function check(name, viewport, options = {}) {
   if (name === 'desktop') {
     await button('Surprise me').click();
     await link('Back to gallery').waitFor();
-    assert.match(new URL(page.url()).hash, /^#\/(forest|forest-home|cryptex|lotus)$/);
+    assert.match(new URL(page.url()).hash, /^#\/(forest|forest-home|cryptex|lotus|rally)$/);
   }
   await page.close();
   console.log(name + ' passed');

@@ -1,0 +1,232 @@
+:host {
+  --top: calc(clamp(16px, 3.2vw, 32px) + env(safe-area-inset-top));
+  --right: calc(clamp(16px, 3.2vw, 36px) + env(safe-area-inset-right));
+  --control: 44px;
+  --mint: #81f1cb;
+  display: block;
+  position: relative;
+  height: 100vh;
+  height: var(--rally-height, 100dvh);
+  overflow: hidden;
+  background: #0e1014;
+  color: #e5e9eb;
+  font:
+    14px/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.table {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: none;
+  outline: none;
+}
+
+.table::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#ffffff17 0.8px, transparent 1.1px) center / 32px 32px;
+  mask-image: radial-gradient(ellipse, transparent 8%, #000 43%, #0007);
+}
+
+.table.paused {
+  cursor: auto;
+}
+
+.table > * {
+  pointer-events: none;
+  position: absolute;
+}
+
+.table:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: -2px;
+}
+
+.loading {
+  inset: 0;
+  margin: auto;
+  height: max-content;
+  width: 188px;
+}
+
+.loading svg {
+  display: block;
+  width: 100%;
+  shape-rendering: crispEdges;
+}
+
+.bar {
+  height: 6px;
+  margin-top: 20px;
+  background: #30363e;
+  mask: repeating-linear-gradient(to right, #000 0 5px, transparent 5px 8px);
+}
+
+.bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, transparent, var(--mint) 75%, var(--mint)) no-repeat;
+  background-size: 40% 100%;
+  animation: scan 2.4s steps(24) infinite;
+}
+
+@keyframes scan {
+  from {
+    background-position-x: -60%;
+  }
+  to {
+    background-position-x: 100%;
+  }
+}
+
+.paused .bar::after {
+  animation-play-state: paused;
+}
+
+.guide {
+  bottom: calc(clamp(22px, 5vh, 56px) + env(safe-area-inset-bottom));
+  width: 100%;
+  color: #989fa9;
+  text-align: center;
+}
+
+.touch,
+.keys,
+.table:focus-visible .mouse,
+.table:focus-visible .touch {
+  display: none;
+}
+
+.table:focus-visible .keys {
+  display: inline;
+}
+
+.score {
+  right: calc(var(--right) + var(--control) + 20px);
+  top: var(--top);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--control);
+  color: #989fa9;
+  font:
+    13px Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.digits {
+  color: var(--mint);
+}
+
+button {
+  position: absolute;
+  top: var(--top);
+  right: var(--right);
+  width: var(--control);
+  height: var(--control);
+  display: grid;
+  place-items: center;
+  background: #0e1014b3;
+  border: 1px solid #ffffff35;
+  border-radius: 50%;
+  cursor: pointer;
+  color: inherit;
+}
+
+button:hover {
+  border-color: #ffffff80;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+button svg {
+  width: 16px;
+}
+
+.bat,
+.ball {
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  border-radius: 100px;
+  will-change: transform;
+  box-shadow: 0 0 0 2px #0e1014;
+}
+
+.bat {
+  width: var(--bat-width);
+  height: var(--bat-height);
+  background: #edf1f2;
+}
+
+.ball {
+  width: var(--ball);
+  height: var(--ball);
+  background: var(--mint);
+}
+
+.ball::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  rotate: var(--direction);
+  font-size: var(--ball);
+  box-shadow:
+    -1.3em 0 0 -0.15em #81f1cb63,
+    -2.4em 0 0 -0.26em #81f1cb38,
+    -3.3em 0 0 -0.35em #81f1cb21;
+}
+
+@media (pointer: coarse) {
+  .mouse {
+    display: none;
+  }
+  .touch {
+    display: inline;
+  }
+}
+
+@media (max-width: 540px), (max-height: 440px) {
+  .loading {
+    width: 141px;
+  }
+  .bar {
+    height: 5px;
+    margin-top: 15px;
+  }
+  .guide {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 660px) and (orientation: landscape) {
+  :host {
+    --top: 10px;
+    --right: max(12px, env(safe-area-inset-right));
+    --control: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::after {
+    animation: none;
+    background-position: center;
+  }
+  .ball::before {
+    display: none;
+  }
+}
