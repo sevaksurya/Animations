@@ -92,6 +92,21 @@
         }
       }
     },
+    "butterflies": {
+      "projectType": "library",
+      "root": "src/app/butterflies",
+      "sourceRoot": "src/app/butterflies",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "src/app/butterflies/tsconfig.lib.json",
+            "outputPath": "dist/butterflies",
+            "compilationMode": "partial"
+          }
+        }
+      }
+    },
     "cryptex": {
       "projectType": "library",
       "root": "src/app/cryptex",

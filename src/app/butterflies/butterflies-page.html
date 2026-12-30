@@ -1,0 +1,60 @@
+﻿<picture aria-hidden="true">
+  <source media="(orientation: portrait)" [srcset]="portrait" />
+  <img [src]="meadow" alt="" />
+</picture>
+<canvas
+  #canvas
+  tabindex="0"
+  aria-label="Butterfly Trail. Move the pointer, drag, or use the arrow keys to guide the butterflies. Hold the pointer or Enter to gather them. Release, click or tap to scatter them and change color. Press Space to pause or resume."
+  [class.active]="drawing() && !paused()"
+></canvas>
+
+<div class="controls">
+  <button
+    type="button"
+    [attr.aria-label]="paused() ? 'Resume animation' : 'Pause animation'"
+    (click)="toggle()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      @if (paused()) {
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M6.5 4.5Q6.5 2.8 8 3.6L20 11Q21.5 12 20 13L8 20.4Q6.5 21.2 6.5 19.5Z"
+        />
+      } @else {
+        <path stroke-width="3.4" d="M8 5v14M16 5v14" />
+      }
+    </svg>
+  </button>
+  @if (expandable()) {
+    <button
+      type="button"
+      [attr.aria-label]="expanded() ? 'Exit fullscreen' : 'Enter fullscreen'"
+      (click)="fullscreen()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        @if (expanded()) {
+          <path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5" />
+        } @else {
+          <path d="M8 4H4v4m16 0V4h-4M4 16v4h4m8 0h4v-4" />
+        }
+      </svg>
+    </button>
+  }
+</div>
+
+<span class="status" role="status">Trail color: {{ selected().name }}</span>
+<div class="guide" [class.hidden]="drawing() && !paused()" aria-hidden="true">
+  @if (paused()) {
+    <span>Animation paused</span>
+  } @else {
+    <span class="mouse">Move to guide</span>
+    <span class="touch">Drag to guide</span>
+    <svg viewBox="0 0 24 24"><path d="M12 1Q12 11 22 12Q12 13 12 23Q11 13 2 12Q11 11 12 1" /></svg>
+    <span>Hold to gather</span>
+    <svg viewBox="0 0 24 24"><path d="M12 1Q12 11 22 12Q12 13 12 23Q11 13 2 12Q11 11 12 1" /></svg>
+    <span class="mouse">Release to scatter and change color</span>
+    <span class="touch">Release to scatter</span>
+  }
+</div>

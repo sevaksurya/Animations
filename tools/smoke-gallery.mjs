@@ -34,9 +34,9 @@ async function check(name, viewport, options = {}) {
   await page.goto(url);
   await link('Lotus Lock').waitFor();
   assert.equal(await page.title(), 'Motion Gallery');
-  assert.equal(await page.locator('nav a').count(), 5);
+  assert.equal(await page.locator('nav a').count(), 6);
   await page.waitForFunction(
-    () => document.images.length === 5 && [...document.images].every((img) => img.naturalWidth > 0),
+    () => document.images.length === 6 && [...document.images].every((img) => img.naturalWidth > 0),
   );
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), viewport.width);
   await capture('gallery');
@@ -46,11 +46,45 @@ async function check(name, viewport, options = {}) {
     ['Cryptex', 'cryptex-page'],
     ['Forest Home', 'forest-home-page'],
     ['Loading Rally', 'rally-page'],
+    ['Butterfly Trail', 'butterflies-page'],
   ]) {
     await link(label).click();
     const scene = page.locator(selector);
     await scene.waitFor();
     assert.equal(await page.title(), label);
+    if (label === 'Butterfly Trail') {
+      await fit();
+      if (!reduced) await button('Pause animation').click();
+      await button('Resume animation').click();
+      await button('Pause animation').waitFor();
+      assert.equal(await scene.getByRole('group', { name: 'Trail color' }).count(), 0);
+      const color = scene.getByRole('status');
+      await color.filter({ hasText: 'Trail color: Prism' }).waitFor({ state: 'attached' });
+      const point = [viewport.width * 0.64, viewport.height * 0.4];
+      if (options.hasTouch) await page.touchscreen.tap(...point);
+      else {
+        await page.mouse.move(...point, { steps: 15 });
+        await page.mouse.click(...point);
+      }
+      await color.filter({ hasText: 'Trail color: Violet' }).waitFor({ state: 'attached' });
+      if (output) await page.waitForTimeout(250);
+      await capture('butterflies');
+      if (!options.hasTouch) {
+        // Only a held press should still scatter after travelling across the meadow.
+        await page.mouse.down();
+        await page.waitForTimeout(450);
+        await page.mouse.move(viewport.width * 0.36, viewport.height * 0.55, { steps: 5 });
+        assert.equal(await color.textContent(), 'Trail color: Violet');
+        await page.mouse.up();
+        await color.filter({ hasText: 'Trail color: Rose' }).waitFor({ state: 'attached' });
+        await scene.locator('canvas').focus();
+        await page.keyboard.down('Enter');
+        await page.keyboard.press('Space');
+        await page.keyboard.up('Enter');
+        await button('Resume animation').waitFor();
+        assert.equal(await color.textContent(), 'Trail color: Rose');
+      }
+    }
     if (label === 'Loading Rally') {
       await fit();
       const table = scene.locator('.table');
@@ -205,7 +239,7 @@ async function check(name, viewport, options = {}) {
   if (name === 'desktop') {
     await button('Surprise me').click();
     await link('Back to gallery').waitFor();
-    assert.match(new URL(page.url()).hash, /^#\/(forest|forest-home|cryptex|lotus|rally)$/);
+    assert.match(new URL(page.url()).hash, /^#\/(forest|forest-home|cryptex|lotus|rally|butterflies)$/);
   }
   await page.close();
   console.log(name + ' passed');

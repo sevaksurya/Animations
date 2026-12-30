@@ -16,6 +16,8 @@
     "pack:cryptex": "npm run build:cryptex && npm pack ./dist/cryptex --pack-destination dist",
     "build:rally": "ng build rally",
     "pack:rally": "npm run build:rally && npm pack ./dist/rally --pack-destination dist",
+    "build:butterflies": "ng build butterflies",
+    "pack:butterflies": "npm run build:butterflies && npm pack ./dist/butterflies --pack-destination dist",
     "format": "prettier --write src tools",
     "test": "ng test gallery --watch=false",
     "smoke": "node tools/smoke.mjs",

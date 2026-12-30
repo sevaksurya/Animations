@@ -29,4 +29,10 @@ export const scenes = [
     description: 'Move the paddle to hit the ball.',
     loadComponent: () => import('./rally/public-api').then((m) => m.RallyPage),
   },
+  {
+    path: 'butterflies',
+    title: 'Butterfly Trail',
+    description: 'Draw a trail of light for butterflies to follow.',
+    loadComponent: () => import('./butterflies/public-api').then((m) => m.ButterfliesPage),
+  },
 ];

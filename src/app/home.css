@@ -144,7 +144,7 @@ h1 svg:last-child {
 }
 nav {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(28px, 3.7dvh, 48px) clamp(20px, 2vw, 36px);
 }
 a {
@@ -221,15 +221,6 @@ a:is(:hover, :focus-visible) img {
   }
 }
 @media (760px < width < 1120px) {
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 2vw;
-  }
-  a {
-    flex: 0 0 calc((100% - 4vw) / 3);
-  }
   .preview {
     aspect-ratio: 1.2;
   }
@@ -239,17 +230,14 @@ a:is(:hover, :focus-visible) img {
 }
 @media (min-width: 1120px) {
   main {
+    max-width: clamp(920px, 130dvh, 1450px);
     padding-inline: var(--edge);
   }
   nav {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: clamp(16px, 1.6vw, 30px);
   }
-  h1 {
-    margin-block: clamp(36px, 11dvh, 160px) clamp(32px, 8dvh, 110px);
-  }
   .preview {
-    aspect-ratio: 1;
+    aspect-ratio: 1.85;
   }
   .caption {
     column-gap: 6px;

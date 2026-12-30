@@ -1,0 +1,159 @@
+﻿:host {
+  display: block;
+  position: relative;
+  height: 100vh;
+  height: var(--butterflies-height, 100dvh);
+  overflow: hidden;
+  background: #030d29;
+  color: #f8f6ff;
+  font:
+    15px/1.4 'Segoe UI',
+    system-ui,
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+picture,
+img,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 66%, #05072338 80%, #03051991);
+}
+canvas {
+  outline: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+canvas.active {
+  cursor: none;
+}
+canvas:focus-visible {
+  outline: 2px solid #ded5ff;
+  outline-offset: -2px;
+}
+.controls,
+.guide {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.controls {
+  top: calc(clamp(16px, 3.2vw, 32px) + env(safe-area-inset-top));
+  right: calc(clamp(16px, 3.2vw, 36px) + env(safe-area-inset-right));
+  gap: 10px;
+}
+button {
+  appearance: none;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+}
+.controls button {
+  background: #0a102b96;
+  backdrop-filter: blur(16px);
+  border: 1px solid #e9e3ff4d;
+  box-shadow:
+    0 4px 20px #0003,
+    inset 0 0 15px #bfaaff0c;
+}
+.controls button:hover {
+  background: #46457785;
+  border-color: #e9e3ff80;
+}
+.controls svg {
+  width: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.guide {
+  bottom: calc(clamp(22px, 5dvh, 52px) + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-shadow:
+    0 1px 5px #060622,
+    0 1px 16px #030520;
+  pointer-events: none;
+  transition: opacity 0.55s;
+}
+.guide svg {
+  width: 16px;
+  fill: #e1c6ff;
+}
+.guide.hidden {
+  opacity: 0;
+}
+.touch {
+  display: none;
+}
+@media (pointer: coarse), (max-width: 530px) {
+  .mouse {
+    display: none;
+  }
+  .touch {
+    display: inline;
+  }
+  .guide {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .guide {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .guide svg {
+    display: none;
+  }
+}
+@media (max-height: 660px) and (orientation: landscape) {
+  .controls {
+    top: 10px;
+    right: max(12px, env(safe-area-inset-right));
+  }
+  .controls button {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide {
+    transition: none;
+  }
+}

@@ -27,6 +27,7 @@ for (const [path, title] of Object.entries({
   cryptex: 'Cryptex',
   'forest-home': 'Forest Home',
   rally: 'Loading Rally',
+  butterflies: 'Butterfly Trail',
 })) {
   const preview = html.replace(
     /<title>.*?<\/title>/,
